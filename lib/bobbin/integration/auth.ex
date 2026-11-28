@@ -123,9 +123,11 @@ defmodule Bobbin.Integration.Auth do
       "bearer" ->
         Req.Request.put_header(request, "authorization", "Bearer " <> text(auth["token"]))
 
+      # Some providers name the scheme otherwise, like Zoho's "Zoho-oauthtoken".
       "oauth2" ->
         token = text(vars["credential"]["access_token"])
-        Req.Request.put_header(request, "authorization", "Bearer " <> token)
+        prefix = auth["prefix"] || "Bearer"
+        Req.Request.put_header(request, "authorization", prefix <> " " <> token)
 
       "basic" ->
         pair = "#{text(auth["username"])}:#{text(auth["password"])}"

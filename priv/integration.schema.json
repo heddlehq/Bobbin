@@ -139,6 +139,10 @@
             "client_secret": {
               "type": "string"
             },
+            "prefix": {
+              "type": "string",
+              "description": "The scheme before an oauth2 token in the Authorization header. Bearer by default."
+            },
             "token_auth": {
               "enum": [
                 "basic",

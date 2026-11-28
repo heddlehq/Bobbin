@@ -134,6 +134,9 @@ credential:
     scopes: [read, write]
 ```
 
+The token goes as `Authorization: Bearer <token>`. For a provider that names the
+scheme otherwise, `prefix` sets it, like `prefix: Zoho-oauthtoken`.
+
 The other types:
 
 - `query`: the key goes in the address, with `name` and `value`.

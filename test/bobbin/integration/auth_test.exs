@@ -370,6 +370,27 @@ defmodule Bobbin.Integration.AuthTest do
              run(i, plug, %{"key" => "K", "secret" => "nope"})
   end
 
+  test "oauth2 sends the token with the provider's scheme" do
+    plug = fn conn -> Req.Test.json(conn, %{"auth" => header(conn, "authorization")}) end
+    credential = %{"access_token" => "T"}
+
+    bearer =
+      manifest(
+        "oauth_bearer",
+        "type: oauth2\nauthorize_url: https://a.test/\ntoken_url: https://a.test/t"
+      )
+
+    assert {:ok, %{"auth" => "Bearer T"}} = run(bearer, plug, credential)
+
+    zoho =
+      manifest(
+        "oauth_zoho",
+        "type: oauth2\nauthorize_url: https://a.test/\ntoken_url: https://a.test/t\nprefix: Zoho-oauthtoken"
+      )
+
+    assert {:ok, %{"auth" => "Zoho-oauthtoken T"}} = run(zoho, plug, credential)
+  end
+
   test "the manifest checks the new auth types" do
     assert {:error, errors} =
              Integration.parse("""
