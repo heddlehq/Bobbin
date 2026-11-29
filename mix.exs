@@ -33,14 +33,6 @@ defmodule Bobbin.MixProject do
     ]
   end
 
-  defp docs do
-    [
-      main: "readme",
-      extras: ["README.md", "guides/writing-a-node.md"],
-      groups_for_extras: [Guides: ["guides/writing-a-node.md"]]
-    ]
-  end
-
   defp description do
     "Elixir SDK for building custom integrations and extensions for Heddle."
   end
@@ -48,7 +40,7 @@ defmodule Bobbin.MixProject do
   defp docs do
     [
       main: "readme",
-      extras: ["README.md", "guides/manifest.md", "guides/packages.md"],
+      extras: ["README.md", "guides/writing-a-node.md", "guides/manifest.md", "guides/packages.md"],
       groups_for_extras: [Guides: ~r{guides/}]
     ]
   end
