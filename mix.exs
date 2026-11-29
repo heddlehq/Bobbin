@@ -40,7 +40,7 @@ defmodule Bobbin.MixProject do
   defp docs do
     [
       main: "readme",
-      extras: ["README.md", "guides/manifest.md", "guides/packages.md"],
+      extras: ["README.md", "guides/writing-a-node.md", "guides/manifest.md", "guides/packages.md"],
       groups_for_extras: [Guides: ~r{guides/}]
     ]
   end
